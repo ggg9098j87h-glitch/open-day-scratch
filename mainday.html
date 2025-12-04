@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Day - Giochi Scratch</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #42a5f5, #7e57c2);
+  color: white;
+  text-align: center;
+}
+header {
+  padding: 40px 20px;
+}
+h1 {
+  font-size: 60px;
+  margin: 0;
+}
+p.descrizione {
+  font-size: 20px;
+  margin-top: 10px;
+}
+.container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 40px 20px;
+}
+.gioco {
+  background: rgba(255,255,255,0.15);
+  padding: 20px;
+  border-radius: 20px;
+  width: 280px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+}
+.gioco:hover {
+  transform: scale(1.05);
+}
+button {
+  margin-top: 15px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  background-color: white;
+  color: #5e35b1;
+  font-weight: bold;
+}
+button:hover {
+  background-color: #e0e0e0;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Open Day</h1>
+  <p class="descrizione">Clicca sul gioco che vuoi provare. Si aprirà direttamente in Scratch.</p>
+</header>
+
+<div class="container">
+  <div class="gioco">
+    <h2>Gioco 1</h2>
+    <p>Apri il primo gioco Scratch.</p>
+    <button onclick="apriGioco('gioco1')">Gioca</button>
+  </div>
+
+  <div class="gioco">
+    <h2>Gioco 2</h2>
+    <p>Apri il secondo gioco Scratch.</p>
+    <button onclick="apriGioco('gioco2')">Gioca</button>
+  </div>
+
+  <div class="gioco">
+    <h2>Gioco 3</h2>
+    <p>Apri il terzo gioco Scratch.</p>
+    <button onclick="apriGioco('gioco3')">Gioca</button>
+  </div>
+</div>
+
+<script>
+function apriGioco(nome) {
+  const links = {
+    gioco1: "LINK_GIOCO_1",
+    gioco2: "LINK_GIOCO_2",
+    gioco3: "LINK_GIOCO_3"
+  };
+
+  if (links[nome] === "LINK_GIOCO_1" || links[nome] === "LINK_GIOCO_2" || links[nome] === "LINK_GIOCO_3") {
+    alert("Devi ancora inserire il link del gioco.");
+    return;
+  }
+
+  window.open(links[nome], '_blank');
+}
+</script>
+</body>
+</html>
